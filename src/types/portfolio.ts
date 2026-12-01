@@ -50,7 +50,8 @@ export interface Role {
   missions: Mission[];
 }
 
-export interface Project {
+/** A professional project told as a case study (Work section). */
+export interface CaseStudy {
   id: string;
   title: string;
   badge: string;

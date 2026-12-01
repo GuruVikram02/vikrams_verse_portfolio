@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
 import { ChevronDown, Star } from 'lucide-react';
 import { unlockAchievement } from '../../features/achievements/store';
-import type { Project } from '../../types/portfolio';
-import styles from './Projects.module.css';
+import type { CaseStudy } from '../../types/portfolio';
+import styles from './Work.module.css';
 
-export function ProjectCard({ project }: { project: Project }) {
+export function CaseStudyCard({ study }: { study: CaseStudy }) {
   const [open, setOpen] = useState(false);
   const briefId = useId();
 
@@ -14,21 +14,21 @@ export function ProjectCard({ project }: { project: Project }) {
   };
 
   return (
-    <article className={`card accent-${project.accent} ${styles.card}`} data-open={open}>
+    <article className={`card accent-${study.accent} ${styles.card}`} data-open={open}>
       <div className={styles.top}>
-        <span className={styles.badge}>{project.badge}</span>
-        {project.featured && (
+        <span className={styles.badge}>{study.badge}</span>
+        {study.featured && (
           <span className={styles.featuredTag}>
             <Star size={12} aria-hidden="true" /> Featured
           </span>
         )}
       </div>
 
-      <h3 className={styles.title}>{project.title}</h3>
-      <p className={styles.summary}>{project.summary}</p>
+      <h3 className={styles.title}>{study.title}</h3>
+      <p className={styles.summary}>{study.summary}</p>
 
       <ul className={styles.features} aria-label="Key features">
-        {project.features.map((f) => (
+        {study.features.map((f) => (
           <li key={f}>{f}</li>
         ))}
       </ul>
@@ -36,10 +36,10 @@ export function ProjectCard({ project }: { project: Project }) {
       <div id={briefId} className={styles.brief} aria-hidden={!open}>
         <div className={styles.briefInner}>
           <h4>The challenge</h4>
-          <p>{project.challenge}</p>
+          <p>{study.challenge}</p>
           <h4>What I did</h4>
           <ul className={styles.approach}>
-            {project.approach.map((a) => (
+            {study.approach.map((a) => (
               <li key={a}>{a}</li>
             ))}
           </ul>
@@ -48,7 +48,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <footer className={styles.footer}>
         <ul className="chip-list" aria-label="Tech stack">
-          {project.stack.map((tech) => (
+          {study.stack.map((tech) => (
             <li key={tech} className="chip">
               {tech}
             </li>

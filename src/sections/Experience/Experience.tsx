@@ -13,7 +13,7 @@ export function Experience({ id }: SectionProps) {
     <Section
       id={id}
       eyebrow="Experience · Mission log"
-      title="Product engineering across UI delivery, workflow systems and business-critical products."
+      title="Full stack product work across interfaces, APIs and business-critical systems."
       description={`${formatDuration(totalMonths)} across ${roles.length} roles, from internship to owning core features in enterprise products.`}
     >
       <ol className={styles.timeline}>

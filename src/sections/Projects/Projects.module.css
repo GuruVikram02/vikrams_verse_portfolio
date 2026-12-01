@@ -1,171 +1,218 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: start;
+/* ---------- GitHub profile strip ---------- */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
-.featured {
-  grid-column: 1 / -1;
+.stripIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.stripMain {
+  display: grid;
+  margin-right: auto;
+}
+.stripMain :global(.mono) {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.stats {
+  display: flex;
+  gap: 1.5rem;
+}
+.stats dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.stats dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+}
+/* min-width: 0 lets long repo slugs truncate instead of stretching the grid track. */
+.grid > li,
+.cell {
+  display: flex;
+  min-width: 0;
+}
+.cell > * {
+  width: 100%;
 }
 
 .card {
-  position: relative;
-  display: grid;
-  gap: 0.9rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
-}
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--tone), transparent);
-}
-.card::after {
-  content: '';
-  position: absolute;
-  top: -120px;
-  right: -120px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%);
-  pointer-events: none;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.25rem;
+  transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
 }
 .card:hover {
-  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent-aurora) 45%, transparent);
 }
 
-.top {
+.cardHead {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
-.badge {
+.repoIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--accent-aurora);
+  background: color-mix(in srgb, var(--accent-aurora) 12%, transparent);
+}
+
+.slug {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tone);
+  font-size: 0.74rem;
+  color: var(--text-faint);
 }
-
-.featuredTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  color: var(--accent-solar);
-  border: 1px solid color-mix(in srgb, var(--accent-solar) 40%, transparent);
+.slug strong {
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .title {
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-}
-.featured .title {
-  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-size: 1.2rem;
 }
 
-.summary {
+.description {
+  flex-grow: 1;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  max-width: 70ch;
 }
 
-.features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.features li {
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  color: var(--text);
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
-}
-
-/* Expanding brief: animates grid row from 0fr to 1fr, so no height measuring is needed. */
-.brief {
+/* ---------- Language breakdown ---------- */
+.languages {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s var(--ease-out);
+  gap: 0.45rem;
 }
-.card[data-open='true'] .brief {
-  grid-template-rows: 1fr;
-}
-.briefInner {
+
+.langBar {
+  display: flex;
+  height: 6px;
+  border-radius: 6px;
   overflow: hidden;
-  display: grid;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  color: var(--text-muted);
+  background: var(--surface-hover);
 }
-.briefInner h4 {
-  margin-top: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tone);
+.langBar span {
+  min-width: 3px;
+}
+.langBar span + span {
+  border-left: 1px solid var(--bg-elevated);
 }
 
-.approach {
-  display: grid;
-  gap: 0.4rem;
-}
-.approach li {
-  position: relative;
-  padding-left: 1.2rem;
-}
-.approach li::before {
-  content: '▹';
-  position: absolute;
-  left: 0;
-  color: var(--tone);
-}
-
-.footer {
+.langLegend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  padding-top: 0.9rem;
-  border-top: 1px dashed var(--border);
+  gap: 0.25rem 0.85rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
-
-.toggle {
+.langLegend li {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 36px;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--tone);
-  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
-  transition: background-color 0.2s ease;
 }
-.toggle:hover {
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
+.langLegend span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
-.toggle svg {
-  transition: transform 0.3s var(--ease-out);
-}
-.card[data-open='true'] .toggle svg {
-  transform: rotate(180deg);
+.langLegend em {
+  font-style: normal;
+  color: var(--text-faint);
 }
 
-@media (max-width: 760px) {
+/* ---------- Footer ---------- */
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--border);
+}
+
+.counts {
+  display: inline-flex;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.links {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-aurora);
+  border: 1px solid color-mix(in srgb, var(--accent-aurora) 40%, transparent);
+  transition: background-color 0.2s ease;
+}
+.links a:hover {
+  background: color-mix(in srgb, var(--accent-aurora) 12%, transparent);
+}
+
+.empty {
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+.empty a {
+  color: var(--accent-aurora);
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .stats {
+    gap: 1rem;
+  }
   .grid {
     grid-template-columns: 1fr;
   }

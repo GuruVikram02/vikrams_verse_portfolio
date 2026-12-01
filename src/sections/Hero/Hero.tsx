@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { heroLead, heroStats, profile } from '../../data/profile';
+import { GithubIcon } from '../../components/icons/GithubIcon';
 import { OrbitSystem } from '../../components/space/OrbitSystem';
 import { Reveal } from '../../components/ui/Reveal';
 import type { SectionProps } from '../../types/portfolio';
@@ -19,16 +20,19 @@ export function Hero({ id }: SectionProps) {
             Hi, I’m {profile.name} <span className={styles.wave} aria-hidden="true">👋</span>
           </p>
           <h1 id={`${id}-title`} className={styles.title}>
-            Product engineer building <span className="gradient-text">data-heavy interfaces</span> that ship.
+            Full stack developer building <span className="gradient-text">data-heavy products</span>.
           </h1>
           <p className={styles.lead}>{heroLead}</p>
 
           <div className={styles.ctaRow}>
-            <a className="btn btn-primary" href="#projects">
-              View missions <ArrowRight size={17} aria-hidden="true" />
+            <a className="btn btn-primary" href="#work">
+              View my work <ArrowRight size={17} aria-hidden="true" />
             </a>
             <a className="btn btn-ghost" href="#contact">
               Contact me
+            </a>
+            <a className="btn btn-ghost" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">
+              <GithubIcon size={17} /> GitHub
             </a>
           </div>
 

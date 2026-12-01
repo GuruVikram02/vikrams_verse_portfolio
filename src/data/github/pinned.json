@@ -1,0 +1,137 @@
+{
+  "username": "GuruVikram02",
+  "source": "public-api",
+  "syncedAt": "2026-12-01T09:31:19.200Z",
+  "profile": {
+    "followers": 22,
+    "publicRepos": 39
+  },
+  "repos": [
+    {
+      "name": "Crypto_Currency_PriceTracker",
+      "owner": "GuruVikram02",
+      "url": "https://github.com/GuruVikram02/Crypto_Currency_PriceTracker",
+      "description": "This is a Source code of the Crypto Currency Price Tracker project that i have built using BOLT IOT wifi module ",
+      "homepage": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "languages": [
+        {
+          "name": "Python",
+          "color": "#3572A5",
+          "bytes": 1481
+        }
+      ]
+    },
+    {
+      "name": "GuruVikram02",
+      "owner": "GuruVikram02",
+      "url": "https://github.com/GuruVikram02/GuruVikram02",
+      "description": null,
+      "homepage": null,
+      "stars": 0,
+      "forks": 1,
+      "topics": [],
+      "languages": []
+    },
+    {
+      "name": "TIC-TAC-TOE",
+      "owner": "GuruVikram02",
+      "url": "https://github.com/GuruVikram02/TIC-TAC-TOE",
+      "description": null,
+      "homepage": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "languages": [
+        {
+          "name": "Jupyter Notebook",
+          "color": "#DA5B0B",
+          "bytes": 12351
+        }
+      ]
+    },
+    {
+      "name": "Expense-Tracker",
+      "owner": "GuruVikram02",
+      "url": "https://github.com/GuruVikram02/Expense-Tracker",
+      "description": null,
+      "homepage": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "bytes": 9296
+        },
+        {
+          "name": "CSS",
+          "color": "#563d7c",
+          "bytes": 5097
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "bytes": 1721
+        }
+      ]
+    },
+    {
+      "name": "Investment-calculator",
+      "owner": "GuruVikram02",
+      "url": "https://github.com/GuruVikram02/Investment-calculator",
+      "description": null,
+      "homepage": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a",
+          "bytes": 6360
+        },
+        {
+          "name": "CSS",
+          "color": "#563d7c",
+          "bytes": 2226
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "bytes": 1721
+        }
+      ]
+    },
+    {
+      "name": "Pbivix_Tutorial",
+      "owner": "GuruVikram02",
+      "url": "https://github.com/GuruVikram02/Pbivix_Tutorial",
+      "description": "In this Project I've created a custom visual for PowerBi by following the official documentation",
+      "homepage": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "languages": [
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "bytes": 294815
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "bytes": 5630
+        },
+        {
+          "name": "Less",
+          "color": "#1d365d",
+          "bytes": 123
+        }
+      ]
+    }
+  ]
+}

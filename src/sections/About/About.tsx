@@ -10,7 +10,7 @@ export function About({ id }: SectionProps) {
     <Section
       id={id}
       eyebrow="About · Pilot profile"
-      title="I design product experiences that are useful, clean and built to scale."
+      title="I build products end to end: clean interfaces, reliable APIs, built to scale."
     >
       <div className={styles.grid}>
         <Reveal className={styles.copy}>

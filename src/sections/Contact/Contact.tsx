@@ -33,8 +33,8 @@ export function Contact({ id }: SectionProps) {
               Let’s build reliable, scalable products <span className="gradient-text">together.</span>
             </h2>
             <p className={styles.lead}>
-              I’m open to product engineering roles where frontend craft and data-heavy problems meet. The fastest way to
-              reach me is email.
+              I’m open to full stack developer roles where you own features end to end, from the interface down to the
+              API. The fastest way to reach me is email.
             </p>
             <div className={styles.ctaRow}>
               <a className="btn btn-primary" href={`mailto:${profile.email}`} onClick={markContact}>

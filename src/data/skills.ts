@@ -2,25 +2,25 @@ import type { OrbitRing, SkillCategory, TelemetryChannel } from '../types/portfo
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: 'languages',
-    title: 'Languages',
-    description:
-      'The foundations I use to move between product interfaces, business logic and scalable system delivery.',
-    items: ['JavaScript', 'TypeScript', 'Rust', 'Python', 'Java'],
-  },
-  {
     id: 'frontend',
     title: 'Frontend',
     description:
       'Interfaces built around clarity, usability, reusable components and predictable state.',
-    items: ['React', 'Redux', 'Formik', 'Zod', 'HTML / CSS', 'Responsive UI', 'UI Design'],
+    items: ['React', 'TypeScript', 'Redux', 'Formik', 'Zod', 'HTML / CSS', 'Responsive UI'],
   },
   {
     id: 'backend',
-    title: 'Backend',
+    title: 'Backend & APIs',
     description:
-      'The API and service-side understanding that supports reliable product workflows beyond the UI.',
-    items: ['Node.js', 'REST APIs', 'Logic design', 'Cron jobs', 'Production debugging'],
+      'The server side of a feature: APIs, business logic, scheduled jobs and the data operations behind the UI.',
+    items: ['Node.js', 'REST APIs', 'API integration', 'Business logic', 'Cron jobs', 'Automation scripts', 'Production debugging'],
+  },
+  {
+    id: 'languages',
+    title: 'Languages',
+    description:
+      'The foundations I use to move between interfaces, server logic and performance-critical code.',
+    items: ['JavaScript', 'TypeScript', 'Rust', 'Python', 'Java'],
   },
   {
     id: 'performance',
@@ -46,9 +46,9 @@ export const skillCategories: SkillCategory[] = [
 
 /** Tech "planets" orbiting the hero avatar. Inner rings = most used. */
 export const orbitRings: OrbitRing[] = [
-  { radius: 0.24, duration: 26, items: ['React', 'TypeScript', 'Redux'] },
-  { radius: 0.36, duration: 40, reverse: true, items: ['Node.js', 'Zod', 'Jest', 'Formik'] },
-  { radius: 0.48, duration: 60, items: ['Rust', 'WASM', 'Playwright', 'Power BI', 'Git'] },
+  { radius: 0.24, duration: 26, items: ['React', 'Node.js', 'TypeScript'] },
+  { radius: 0.36, duration: 40, reverse: true, items: ['Redux', 'REST APIs', 'Zod', 'Jest'] },
+  { radius: 0.48, duration: 60, items: ['Rust', 'WASM', 'Python', 'Playwright', 'Power BI', 'Git'] },
 ];
 
 /** Self-assessed capability snapshot shown in the Signal Lab chart. */

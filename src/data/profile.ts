@@ -1,12 +1,12 @@
-import { Gauge, Layers, ShieldCheck, Workflow, FlaskConical } from 'lucide-react';
+import { FlaskConical, Gauge, Layers, Network, ShieldCheck, Workflow } from 'lucide-react';
 import type { Highlight, Principle, Profile, Stat } from '../types/portfolio';
 
 export const profile: Profile = {
   name: 'GuruVikram.P',
   firstName: 'GuruVikram',
   initials: 'GV',
-  role: 'Software Developer',
-  availability: 'Open to product engineering roles',
+  role: 'Full Stack Developer',
+  availability: 'Open to full stack developer roles',
   email: 'guru.vikram.399@gmail.com',
   phone: '+91 93600 33522',
   github: 'https://github.com/GuruVikram02',
@@ -15,43 +15,45 @@ export const profile: Profile = {
 };
 
 export const heroLead =
-  'Software developer with 3+ years shipping React + TypeScript features for enterprise analytics at Lumel Technologies, including Fabric Planning (built in a Microsoft first-party partnership) and Inforiver, a Power BI visual with Excel-like editing.';
+  'Full stack developer with 3+ years shipping features end to end, from React + TypeScript interfaces to the Node.js and REST APIs behind them. At Lumel Technologies I’ve built for enterprise analytics products, including Fabric Planning (a Microsoft first-party partnership) and Inforiver, a Power BI visual.';
 
 export const heroStats: Stat[] = [
-  { value: '3+', label: 'Years shipping product' },
+  { value: '3+', label: 'Years full stack' },
   { value: '34', label: 'Months at Lumel' },
   { value: 'MSFT', label: 'First-party partner product' },
   { value: '#1', label: 'Internal hackathon' },
 ];
 
 export const aboutParagraphs: string[] = [
-  'I’m a software developer with 3+ years of experience building frontend and full-stack product workflows for real business needs. Most of my work lives in data-intensive enterprise UIs: planning grids, scheduling flows and Excel-like editing surfaces where correctness and responsiveness both matter.',
-  'I like turning complex requirements into simple, usable experiences. I start from the data model and state shape, build reusable components on top, validate at the boundaries, and measure before optimising. When JavaScript hits a ceiling, I’m comfortable reaching for Rust and WebAssembly.',
+  'I’m a full stack developer with 3+ years of experience taking product features from requirement to release. I work across the whole flow: React and TypeScript interfaces, Redux state, the Node.js and REST APIs that feed them, scheduled jobs and the automation around releases.',
+  'Most of my work lives in data-intensive enterprise products: planning grids, scheduling and delivery workflows, and Excel-like editing where correctness and responsiveness both matter. I start from the data model and API contract, build reusable pieces on top, validate at every boundary, and measure before optimising, reaching for Rust and WebAssembly when JavaScript hits a ceiling.',
 ];
 
 export const aboutHighlights: Highlight[] = [
   {
-    label: 'Strength',
-    text: 'Product UI development, reusable components and scalable frontend architecture',
+    label: 'Frontend',
+    text: 'React, TypeScript and Redux: reusable components and scalable UI architecture',
   },
   {
-    label: 'Problem solving',
-    text: 'API integration, validation, production bug fixing and product iteration',
+    label: 'Backend',
+    text: 'Node.js, REST APIs, scheduled jobs, validation and production debugging',
   },
   {
     label: 'Focus',
-    text: 'Clean delivery, maintainability and dependable user experiences',
+    text: 'End-to-end ownership: clean delivery, maintainability and dependable experiences',
   },
 ];
 
 export const terminalScript: { kind: 'cmd' | 'out' | 'ok'; text: string }[] = [
   { kind: 'cmd', text: 'whoami' },
-  { kind: 'out', text: 'guruvikram · software developer · 3+ yrs' },
+  { kind: 'out', text: 'guruvikram · full stack developer · 3+ yrs' },
   { kind: 'cmd', text: 'cat stack.txt' },
-  { kind: 'out', text: 'react · typescript · redux · node · rust/wasm' },
+  { kind: 'out', text: 'client: react · typescript · redux' },
+  { kind: 'out', text: 'server: node.js · rest apis · cron jobs' },
+  { kind: 'out', text: 'perf:   rust → webassembly' },
   { kind: 'cmd', text: 'npm run build:production' },
   { kind: 'ok', text: 'React UIs stable' },
-  { kind: 'ok', text: 'API workflows clean' },
+  { kind: 'ok', text: 'APIs integrated & validated' },
   { kind: 'ok', text: 'product bugs resolved' },
   { kind: 'ok', text: 'performance-aware delivery' },
 ];
@@ -68,6 +70,12 @@ export const principles: Principle[] = [
     title: 'Predictable state',
     description:
       'Redux with a deliberate state shape, derived selectors and side effects kept at the edges, so complex workflows stay debuggable.',
+  },
+  {
+    icon: Network,
+    title: 'API contracts that fit the UI',
+    description:
+      'Design the data flow end to end. On the Scheduler I worked on the backend API changes alongside the UI, so the contract matched how users actually work.',
   },
   {
     icon: ShieldCheck,

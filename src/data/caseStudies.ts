@@ -1,6 +1,6 @@
-import type { Project } from '../types/portfolio';
+import type { CaseStudy } from '../types/portfolio';
 
-export const projects: Project[] = [
+export const caseStudies: CaseStudy[] = [
   {
     id: 'fabric-planning',
     title: 'Fabric Planning',
