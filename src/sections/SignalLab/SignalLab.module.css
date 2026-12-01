@@ -1,0 +1,119 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.panel,
+.side {
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.panelHead h3 {
+  font-size: 1.4rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-aurora);
+  white-space: nowrap;
+}
+.live span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.filter {
+  min-height: 34px;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+.filter:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.filter[aria-selected='true'] {
+  color: var(--accent-aurora);
+  border-color: var(--accent-aurora);
+  background: color-mix(in srgb, var(--accent-aurora) 10%, transparent);
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent-solar) 14%, transparent), transparent 55%),
+    var(--surface);
+}
+.side h3 {
+  font-size: 1.35rem;
+}
+.side > p:not(:global(.eyebrow)) {
+  color: var(--text-muted);
+}
+
+.sideIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: var(--accent-solar);
+  background: color-mix(in srgb, var(--accent-solar) 14%, transparent);
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes flicker {
+  50% { opacity: 0.3; }
+}

@@ -1,0 +1,96 @@
+/*
+ * Design tokens. Components reference only these variables, so a theme is
+ * just a new block of overrides. Dark ("Deep Space") is the default; light
+ * ("Orbit Day") is opt-in via [data-theme='light'] on <html>.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Type */
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Shape & layout */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --container: 1120px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --hud-height: 64px;
+  --dock-clearance: 110px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Palette: Deep Space */
+  --bg: #05070f;
+  --bg-elevated: #0a0e1d;
+  --surface: rgba(15, 20, 41, 0.66);
+  --surface-strong: rgba(19, 25, 51, 0.94);
+  --surface-hover: rgba(31, 39, 76, 0.78);
+  --border: rgba(140, 155, 255, 0.14);
+  --border-strong: rgba(140, 155, 255, 0.32);
+  --text: #e8eaff;
+  --text-muted: #a0a7cf;
+  --text-faint: #6d74a0;
+
+  --accent-nebula: #8b93ff;
+  --accent-aurora: #3ee6c5;
+  --accent-plasma: #ff5cc8;
+  --accent-solar: #ffc861;
+  --accent: var(--accent-nebula);
+  --danger: #ff6b7a;
+  --on-accent: #05070f;
+
+  --nebula-a: rgba(108, 92, 255, 0.2);
+  --nebula-b: rgba(255, 92, 200, 0.1);
+  --nebula-c: rgba(62, 230, 197, 0.08);
+
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px -32px rgba(0, 0, 0, 0.9);
+  --shadow-glow: 0 0 0 1px rgba(139, 147, 255, 0.35), 0 12px 40px -12px rgba(139, 147, 255, 0.6);
+
+  /* Canvas inputs (rgb triplets so JS can apply alpha) */
+  --star-rgb: 232, 236, 255;
+  --star-tint-a: 167, 160, 255;
+  --star-tint-b: 120, 240, 220;
+  --star-alpha: 1;
+  --game-bg: #060915;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f3f4fb;
+  --bg-elevated: #ffffff;
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-strong: #ffffff;
+  --surface-hover: #eceefb;
+  --border: rgba(38, 46, 110, 0.12);
+  --border-strong: rgba(38, 46, 110, 0.26);
+  --text: #11152c;
+  --text-muted: #4d5478;
+  --text-faint: #7b81a5;
+
+  --accent-nebula: #4c57e6;
+  --accent-aurora: #08917a;
+  --accent-plasma: #c42a93;
+  --accent-solar: #a8670b;
+  --danger: #d43a4a;
+  --on-accent: #ffffff;
+
+  --nebula-a: rgba(76, 87, 230, 0.1);
+  --nebula-b: rgba(196, 42, 147, 0.06);
+  --nebula-c: rgba(8, 145, 122, 0.06);
+
+  --shadow-card: 0 1px 2px rgba(17, 21, 44, 0.04), 0 18px 40px -28px rgba(17, 21, 44, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(76, 87, 230, 0.3), 0 12px 32px -14px rgba(76, 87, 230, 0.45);
+
+  --star-rgb: 60, 66, 140;
+  --star-tint-a: 76, 87, 230;
+  --star-tint-b: 8, 145, 122;
+  --star-alpha: 0.4;
+  /* The arcade screen stays dark in both themes, like a real display. */
+  --game-bg: #0a0e22;
+}

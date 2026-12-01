@@ -1,0 +1,145 @@
+.stage {
+  /* Outer labels extend past the ring, so leave room for them on narrow screens. */
+  --size: min(460px, 74vw);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.system {
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  transition: transform 0.25s var(--ease-out);
+  transform-style: preserve-3d;
+}
+
+.halo {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-nebula) 45%, transparent), transparent 70%);
+  filter: blur(30px);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--size) * var(--r) * 2);
+  height: calc(var(--size) * var(--r) * 2);
+  margin: calc(var(--size) * var(--r) * -1) 0 0 calc(var(--size) * var(--r) * -1);
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  animation: spin var(--duration) linear infinite;
+  animation-direction: var(--direction);
+}
+
+.planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--angle)) translateX(calc(var(--size) * var(--r))) rotate(calc(-1 * var(--angle)));
+}
+
+.counter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: counter-spin var(--duration) linear infinite;
+  animation-direction: var(--direction);
+}
+
+.label {
+  --tone: var(--accent-nebula);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 1.6vw, 0.76rem);
+  color: var(--text);
+  background: var(--surface-strong);
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  box-shadow: 0 0 18px -6px var(--tone);
+}
+.tone0 { --tone: var(--accent-nebula); }
+.tone1 { --tone: var(--accent-aurora); }
+.tone2 { --tone: var(--accent-plasma); }
+
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--size) * 0.26);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 40%),
+    linear-gradient(140deg, var(--accent-nebula), var(--accent-plasma));
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent-nebula) 18%, transparent),
+    0 0 60px -6px var(--accent-nebula);
+}
+.core::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent-aurora) 60%, transparent);
+  animation: ping 3s var(--ease-out) infinite;
+}
+
+.initials {
+  font-size: calc(var(--size) * 0.085);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.idCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+}
+.idCard strong {
+  display: block;
+  line-height: 1.2;
+}
+.idRole {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.idDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-aurora);
+  box-shadow: 0 0 12px var(--accent-aurora);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes counter-spin {
+  to { transform: rotate(-360deg); }
+}
+@keyframes breathe {
+  50% { opacity: 0.55; transform: scale(1.08); }
+}
+@keyframes ping {
+  0% { transform: scale(0.85); opacity: 1; }
+  100% { transform: scale(1.35); opacity: 0; }
+}

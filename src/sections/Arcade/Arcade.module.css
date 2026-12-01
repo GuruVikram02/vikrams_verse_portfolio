@@ -1,0 +1,99 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.cartridges {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cartridge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-out), background-color 0.2s ease;
+}
+.cartridge:hover {
+  transform: translateX(4px);
+  border-color: var(--border-strong);
+}
+.cartridge[aria-selected='true'] {
+  border-color: var(--accent-plasma);
+  background: color-mix(in srgb, var(--accent-plasma) 10%, var(--surface));
+  box-shadow: 0 0 30px -14px var(--accent-plasma);
+}
+.cartridge strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.tagline {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cartIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--accent-plasma);
+  background: color-mix(in srgb, var(--accent-plasma) 14%, transparent);
+}
+
+/* Arcade cabinet bezel */
+.cabinet {
+  padding: 10px;
+  border-radius: calc(var(--radius-lg) + 6px);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-nebula) 40%, #0b0f22), #0b0f22 40%, color-mix(in srgb, var(--accent-plasma) 30%, #0b0f22));
+  box-shadow: 0 30px 80px -40px var(--accent-plasma), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.screenGlass {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--game-bg);
+  color: #e8eaff;
+  border: 1px solid rgba(140, 155, 255, 0.2);
+}
+/* Subtle CRT scanlines */
+.screenGlass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 360px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #a0a7cf;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .cartridges {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}

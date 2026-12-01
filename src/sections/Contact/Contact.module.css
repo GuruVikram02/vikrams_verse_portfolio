@@ -1,0 +1,78 @@
+.section {
+  padding-block: clamp(72px, 11vw, 128px);
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent-nebula) 22%, transparent), transparent 50%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--accent-plasma) 16%, transparent), transparent 50%),
+    var(--surface);
+}
+
+.copy {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+.copy h2 {
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.channels {
+  display: grid;
+  gap: 0.6rem;
+  align-content: center;
+}
+.channels a,
+.channels div {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  word-break: break-word;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-out);
+}
+.channels a:hover {
+  border-color: var(--accent-aurora);
+  transform: translateX(4px);
+}
+.channels svg {
+  flex: none;
+  color: var(--accent-aurora);
+}
+.channels small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+}

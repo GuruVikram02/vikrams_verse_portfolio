@@ -1,0 +1,95 @@
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 50;
+  transform: translateX(-50%);
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease-spring), margin 0.25s var(--ease-spring);
+}
+
+.link:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+  transform: translateY(-4px) scale(1.08);
+  margin-inline: 4px;
+}
+
+.link[aria-current='location'] {
+  color: var(--accent-aurora);
+  background: color-mix(in srgb, var(--accent-aurora) 12%, transparent);
+}
+.link[aria-current='location']::before {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Tooltip */
+.link::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  color: var(--bg);
+  background: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.link:hover::after,
+.link:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 480px) {
+  .link {
+    width: 36px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .link:hover {
+    margin-inline: 0;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .link::after {
+    display: none;
+  }
+}

@@ -1,0 +1,23 @@
+.section {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 128px);
+}
+
+.heading {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 760px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.title {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}

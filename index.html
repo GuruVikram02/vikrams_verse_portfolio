@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>GuruVikram.P | Software Developer · React, TypeScript, Rust/WASM</title>
+    <meta
+      name="description"
+      content="GuruVikram.P is a software developer with 3+ years building data-heavy enterprise product UIs in React, TypeScript, Redux and Rust/WebAssembly, including Microsoft first-party partner work."
+    />
+    <meta name="theme-color" content="#05070f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GuruVikram.P | Software Developer" />
+    <meta
+      property="og:description"
+      content="Product engineer building data-heavy interfaces that ship. React · TypeScript · Redux · Rust/WASM."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash. -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('gv:theme'));
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <noscript>This portfolio needs JavaScript for its interactive parts. Contact: guru.vikram.399@gmail.com</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

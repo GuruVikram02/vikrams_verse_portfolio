@@ -1,0 +1,151 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-left: 2.5rem;
+}
+
+/* The trajectory line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(var(--accent-aurora), var(--accent-nebula) 50%, transparent);
+}
+
+.entry {
+  position: relative;
+}
+
+.node {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--accent-aurora);
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--accent-aurora) 60%, transparent);
+  box-shadow: 0 0 16px -4px var(--accent-aurora);
+}
+
+.card {
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-nebula);
+}
+
+.current {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-aurora);
+  border: 1px solid color-mix(in srgb, var(--accent-aurora) 45%, transparent);
+}
+
+.role {
+  margin-top: 0.25rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.missions {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.mission {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.mission h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+}
+
+.context {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--accent-solar);
+}
+
+.points {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.points li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+.points li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent-aurora);
+}
+
+@media (max-width: 520px) {
+  .timeline {
+    padding-left: 1.75rem;
+  }
+  .timeline::before {
+    left: 9px;
+  }
+  .node {
+    left: -1.75rem;
+    width: 20px;
+    height: 20px;
+  }
+  .node svg {
+    display: none;
+  }
+}

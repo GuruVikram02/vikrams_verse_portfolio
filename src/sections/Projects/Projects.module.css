@@ -1,0 +1,172 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.featured {
+  grid-column: 1 / -1;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tone), transparent);
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.featuredTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  color: var(--accent-solar);
+  border: 1px solid color-mix(in srgb, var(--accent-solar) 40%, transparent);
+}
+
+.title {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+}
+.featured .title {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+}
+
+.summary {
+  color: var(--text-muted);
+  max-width: 70ch;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.features li {
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+}
+
+/* Expanding brief: animates grid row from 0fr to 1fr, so no height measuring is needed. */
+.brief {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease-out);
+}
+.card[data-open='true'] .brief {
+  grid-template-rows: 1fr;
+}
+.briefInner {
+  overflow: hidden;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.briefInner h4 {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.approach {
+  display: grid;
+  gap: 0.4rem;
+}
+.approach li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+.approach li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--tone);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  transition: background-color 0.2s ease;
+}
+.toggle:hover {
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.toggle svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.card[data-open='true'] .toggle svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

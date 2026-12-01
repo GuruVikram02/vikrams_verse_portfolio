@@ -1,0 +1,40 @@
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid line {
+  stroke: var(--border);
+  stroke-dasharray: 3 5;
+}
+.grid text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-faint);
+}
+
+.line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.point {
+  fill: var(--bg-elevated);
+  stroke: var(--accent-aurora);
+  stroke-width: 2.5;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.axisLabel {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
