@@ -61,7 +61,7 @@ export function Arcade({ id }: SectionProps) {
           aria-labelledby={`${id}-tab-${game.id}`}
           className={styles.cabinet}
         >
-          <div className={styles.screenGlass}>
+          <div className={`${styles.screenGlass} theme-dark`}>
             <Suspense
               fallback={
                 <div className={styles.loading}>

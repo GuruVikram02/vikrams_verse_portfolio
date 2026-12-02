@@ -5,7 +5,7 @@ import styles from './About.module.css';
 /** A terminal window whose lines "type in" one by one when scrolled into view. */
 export function TerminalLog() {
   return (
-    <div className={styles.terminal}>
+    <div className={`${styles.terminal} theme-dark`}>
       <div className={styles.terminalBar} aria-hidden="true">
         <span />
         <span />

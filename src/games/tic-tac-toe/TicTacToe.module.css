@@ -5,41 +5,72 @@
   padding: clamp(1rem, 3vw, 1.5rem);
 }
 
+/* Rendered inside the .theme-dark arcade screen, so tokens resolve to the dark palette. */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
   width: 100%;
 }
 
-.difficulty {
+.setting {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.settingLabel {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.segmented {
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 3px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(140, 155, 255, 0.2);
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
 }
-.difficulty button {
-  padding: 0.35rem 0.85rem;
+.segmented button {
+  min-height: 32px;
+  padding: 0.3rem 0.8rem;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  color: #a0a7cf;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
-.difficulty button[aria-checked='true'] {
-  color: #05070f;
-  background: #3ee6c5;
+.segmented button:hover {
+  color: var(--text);
+}
+.segmented button[aria-checked='true'] {
+  color: var(--on-accent);
+  background: var(--accent-aurora);
 }
 
 .status {
+  min-height: 1.4em;
+  text-align: center;
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: #a0a7cf;
+  color: var(--text-muted);
 }
-.status[data-phase='won'] { color: #3ee6c5; }
-.status[data-phase='lost'] { color: #ff6b7a; }
-.status[data-phase='draw'] { color: #ffc861; }
+.status[data-phase='won'] { color: var(--accent-aurora); }
+.status[data-phase='lost'] { color: var(--danger); }
+.status[data-phase='draw'] { color: var(--accent-solar); }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
 
 .boardWrap {
   position: relative;
@@ -114,11 +145,11 @@
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6d74a0;
+  color: var(--text-faint);
 }
 .tally dd {
   font-size: 1.3rem;
-  color: #e8eaff;
+  color: var(--text);
 }
 
 @keyframes pop {

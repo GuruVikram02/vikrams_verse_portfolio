@@ -1,4 +1,5 @@
 import { useEffect, useReducer } from 'react';
+import { storage } from '../../lib/storage';
 import {
   AI,
   HUMAN,
@@ -6,34 +7,57 @@ import {
   emptyBoard,
   findWinningLine,
   isFull,
+  nextFirstMover,
   type Cell,
   type Difficulty,
+  type Mover,
+  type Starter,
 } from './logic';
 
 export type Phase = 'ai-turn' | 'player-turn' | 'won' | 'lost' | 'draw';
 
-interface State {
+interface Settings {
+  difficulty: Difficulty;
+  starter: Starter;
+}
+
+interface State extends Settings {
   board: Cell[];
   phase: Phase;
   line: readonly number[] | null;
-  difficulty: Difficulty;
+  /** Who opened the current match. */
+  firstMover: Mover;
   tally: { wins: number; losses: number; draws: number };
 }
 
 type Action =
   | { type: 'play'; index: number }
   | { type: 'ai-play'; index: number }
-  | { type: 'reset' }
-  | { type: 'set-difficulty'; difficulty: Difficulty };
+  | { type: 'new-match' }
+  | { type: 'set-difficulty'; difficulty: Difficulty }
+  | { type: 'set-starter'; starter: Starter };
 
 const AI_DELAY_MS = 560;
+const SETTINGS_KEY = 'gv:ttt:settings';
+const DEFAULT_SETTINGS: Settings = { difficulty: 'cadet', starter: 'player' };
+
+/** Fresh board with the right side to move. */
+function startMatch(state: State, firstMover: Mover): State {
+  return {
+    ...state,
+    board: emptyBoard(),
+    line: null,
+    firstMover,
+    phase: firstMover === 'cpu' ? 'ai-turn' : 'player-turn',
+  };
+}
 
 function settle(state: State, board: Cell[], nextTurn: Phase): State {
   const line = findWinningLine(board);
   if (line) {
     const won = board[line[0]] === HUMAN;
-    const tally = { ...state.tally, [won ? 'wins' : 'losses']: state.tally[won ? 'wins' : 'losses'] + 1 };
-    return { ...state, board, line, phase: won ? 'won' : 'lost', tally };
+    const key = won ? 'wins' : 'losses';
+    return { ...state, board, line, phase: won ? 'won' : 'lost', tally: { ...state.tally, [key]: state.tally[key] + 1 } };
   }
   if (isFull(board)) {
     return { ...state, board, phase: 'draw', tally: { ...state.tally, draws: state.tally.draws + 1 } };
@@ -55,23 +79,37 @@ function reducer(state: State, action: Action): State {
       board[action.index] = AI;
       return settle(state, board, 'player-turn');
     }
-    case 'reset':
-      return { ...state, board: emptyBoard(), line: null, phase: 'ai-turn' };
+    case 'new-match':
+      return startMatch(state, nextFirstMover(state.starter, state.firstMover));
     case 'set-difficulty':
-      return { ...state, difficulty: action.difficulty, board: emptyBoard(), line: null, phase: 'ai-turn' };
+      // Same opener, new opponent.
+      return startMatch({ ...state, difficulty: action.difficulty }, state.firstMover);
+    case 'set-starter':
+      return startMatch({ ...state, starter: action.starter }, nextFirstMover(action.starter, null));
   }
 }
 
-const initialState: State = {
-  board: emptyBoard(),
-  phase: 'ai-turn', // the computer opens, as in the original game
-  line: null,
-  difficulty: 'cadet',
-  tally: { wins: 0, losses: 0, draws: 0 },
-};
+function init(): State {
+  const saved = storage.get<Partial<Settings>>(SETTINGS_KEY) ?? {};
+  const settings: Settings = { ...DEFAULT_SETTINGS, ...saved };
+  const base: State = {
+    ...settings,
+    board: emptyBoard(),
+    phase: 'player-turn',
+    line: null,
+    firstMover: 'player',
+    tally: { wins: 0, losses: 0, draws: 0 },
+  };
+  return startMatch(base, nextFirstMover(settings.starter, null));
+}
 
 export function useTicTacToe() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, undefined, init);
+
+  // Remember the visitor's preferred difficulty and opener.
+  useEffect(() => {
+    storage.set<Settings>(SETTINGS_KEY, { difficulty: state.difficulty, starter: state.starter });
+  }, [state.difficulty, state.starter]);
 
   // The AI "thinks" for a beat so moves feel deliberate.
   useEffect(() => {
@@ -84,8 +122,10 @@ export function useTicTacToe() {
 
   return {
     ...state,
+    isOpeningMove: state.board.every((cell) => cell === null),
     play: (index: number) => dispatch({ type: 'play', index }),
-    reset: () => dispatch({ type: 'reset' }),
+    newMatch: () => dispatch({ type: 'new-match' }),
     setDifficulty: (difficulty: Difficulty) => dispatch({ type: 'set-difficulty', difficulty }),
+    setStarter: (starter: Starter) => dispatch({ type: 'set-starter', starter }),
   };
 }

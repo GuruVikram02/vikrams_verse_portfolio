@@ -25,14 +25,36 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Nebula glow on its own fixed layer. `background-attachment: fixed` on body
+ * forces full-page repaints on scroll and is a known source of stale paint.
+ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(60vw 50vh at 10% 0%, var(--nebula-a), transparent 70%),
     radial-gradient(50vw 50vh at 100% 40%, var(--nebula-b), transparent 70%),
-    radial-gradient(60vw 40vh at 20% 100%, var(--nebula-c), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s ease, color 0.4s ease;
+    radial-gradient(60vw 40vh at 20% 100%, var(--nebula-c), transparent 70%);
+}
+
+/* Always-dark panels: tokens resolve to the dark palette (see tokens.css). */
+.theme-dark {
+  color: var(--text);
+}
+
+/* Set for one frame by ThemeProvider so every element flips theme simultaneously. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 img,
@@ -165,8 +187,12 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /*
+   * No backdrop-filter here on purpose: ~30 blurred cards each become a GPU
+   * layer that can keep the previous theme's paint after a toggle on some
+   * drivers. A near-opaque surface gives the same look for free.
+   * (The fixed HUD and dock keep their blur; they're always on screen.)
+   */
 }
 
 /* ---------- Buttons ---------- */

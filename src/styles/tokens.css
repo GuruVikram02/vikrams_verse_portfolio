@@ -2,10 +2,12 @@
  * Design tokens. Components reference only these variables, so a theme is
  * just a new block of overrides. Dark ("Deep Space") is the default; light
  * ("Orbit Day") is opt-in via [data-theme='light'] on <html>.
+ *
+ * `.theme-dark` re-declares the dark palette on any element, so panels that are
+ * always dark (the arcade screen, the terminal) stay correct in light mode:
+ * every component inside them resolves tokens to dark values automatically.
  */
 :root {
-  color-scheme: dark;
-
   /* Type */
   --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
@@ -23,11 +25,15 @@
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-  /* Palette: Deep Space */
+/* Palette: Deep Space (default theme, and forced inside .theme-dark panels) */
+:root,
+.theme-dark {
+  color-scheme: dark;
   --bg: #05070f;
   --bg-elevated: #0a0e1d;
-  --surface: rgba(15, 20, 41, 0.66);
+  --surface: rgba(15, 20, 41, 0.84);
   --surface-strong: rgba(19, 25, 51, 0.94);
   --surface-hover: rgba(31, 39, 76, 0.78);
   --border: rgba(140, 155, 255, 0.14);
@@ -64,7 +70,7 @@
 
   --bg: #f3f4fb;
   --bg-elevated: #ffffff;
-  --surface: rgba(255, 255, 255, 0.8);
+  --surface: rgba(255, 255, 255, 0.92);
   --surface-strong: #ffffff;
   --surface-hover: #eceefb;
   --border: rgba(38, 46, 110, 0.12);

@@ -4,7 +4,10 @@
 export type Mark = 'X' | 'O';
 export type Cell = Mark | null;
 export type Board = readonly Cell[];
-export type Difficulty = 'cadet' | 'commander';
+export type Difficulty = 'cadet' | 'pilot' | 'commander';
+/** Who opens each match. 'alternate' swaps every new match. */
+export type Starter = 'player' | 'cpu' | 'alternate';
+export type Mover = 'player' | 'cpu';
 
 export const HUMAN: Mark = 'X';
 export const AI: Mark = 'O';
@@ -36,6 +39,10 @@ const place = (board: Board, index: number, mark: Mark): Cell[] => {
 };
 
 const pickRandom = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
+const chance = (probability: number) => Math.random() < probability;
+
+/** Opening squares a decent player uses; varied so games don't all start the same. */
+const STRONG_OPENINGS = [0, 2, 4, 6, 8];
 
 /** Find a cell that immediately completes a line for `mark`. */
 function findFinishingMove(board: Board, mark: Mark): number | null {
@@ -52,23 +59,39 @@ function minimax(board: Board, turn: Mark, depth: number): number {
   return turn === AI ? Math.max(...scores) : Math.min(...scores);
 }
 
-/** Cadet: wins if it can, usually blocks, otherwise plays center/corners. Beatable. */
+/**
+ * Cadet (easy): plays mostly at random. Only sometimes notices its own winning
+ * move or your threat, so an attentive player wins most games.
+ */
 function cadetMove(board: Board): number {
+  const win = findFinishingMove(board, AI);
+  if (win !== null && chance(0.6)) return win;
+
+  const block = findFinishingMove(board, HUMAN);
+  if (block !== null && chance(0.35)) return block;
+
+  return pickRandom(emptyCells(board));
+}
+
+/** Pilot (medium): always takes a win, usually blocks, prefers strong squares. */
+function pilotMove(board: Board): number {
+  const open = emptyCells(board);
+  if (open.length === 9) return pickRandom(STRONG_OPENINGS);
+
   const win = findFinishingMove(board, AI);
   if (win !== null) return win;
 
   const block = findFinishingMove(board, HUMAN);
-  if (block !== null && Math.random() < 0.75) return block;
+  if (block !== null && chance(0.8)) return block;
 
-  if (!board[4]) return 4;
-  const corners = [0, 2, 6, 8].filter((i) => !board[i]);
-  return corners.length ? pickRandom(corners) : pickRandom(emptyCells(board));
+  const strong = STRONG_OPENINGS.filter((i) => !board[i]);
+  return strong.length && chance(0.7) ? pickRandom(strong) : pickRandom(open);
 }
 
-/** Commander: perfect play. You can draw, but you can't win. */
+/** Commander (hard): perfect play. You can draw, but you can't win. */
 function commanderMove(board: Board): number {
   const open = emptyCells(board);
-  if (open.length === 9) return pickRandom([0, 2, 4, 6, 8]); // vary openings
+  if (open.length === 9) return pickRandom(STRONG_OPENINGS); // vary openings
   let best = -Infinity;
   let bestMoves: number[] = [];
   for (const i of open) {
@@ -83,6 +106,18 @@ function commanderMove(board: Board): number {
   return pickRandom(bestMoves);
 }
 
+const STRATEGIES: Record<Difficulty, (board: Board) => number> = {
+  cadet: cadetMove,
+  pilot: pilotMove,
+  commander: commanderMove,
+};
+
 export function chooseAiMove(board: Board, difficulty: Difficulty): number {
-  return difficulty === 'commander' ? commanderMove(board) : cadetMove(board);
+  return STRATEGIES[difficulty](board);
+}
+
+/** Who opens the next match, given the starter setting and who opened the last one. */
+export function nextFirstMover(starter: Starter, previous: Mover | null): Mover {
+  if (starter === 'alternate') return previous === 'player' ? 'cpu' : 'player';
+  return starter;
 }
