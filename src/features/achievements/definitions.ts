@@ -14,6 +14,7 @@ export const ACHIEVEMENTS = [
   { id: 'source-diver', title: 'Source Diver', description: 'Opened a project on GitHub.', xp: 50 },
   { id: 'strategist', title: 'Strategist', description: 'Won or drew against the tic-tac-toe AI.', xp: 100 },
   { id: 'exterminator', title: 'Bug Exterminator', description: 'Scored 500+ points in Bug Blaster.', xp: 150 },
+  { id: 'grandmaster', title: 'Grandmaster', description: 'Checkmated the chess engine.', xp: 150 },
   { id: 'stargazer', title: 'Stargazer', description: 'Switched between night and day.', xp: 25 },
   { id: 'cartographer', title: 'Cartographer', description: 'Visited every sector of this portfolio.', xp: 150 },
   { id: 'first-contact', title: 'First Contact', description: 'Opened a comms channel.', xp: 100 },

@@ -6,19 +6,20 @@ import { unlockAchievement } from '../../features/achievements/store';
 import { Reveal } from '../../components/ui/Reveal';
 import { Section } from '../../components/ui/Section';
 import type { SectionProps } from '../../types/portfolio';
+import { REWARDS } from './rewards';
 import styles from './Arcade.module.css';
-
-const EXTERMINATOR_SCORE = 500;
 
 export function Arcade({ id }: SectionProps) {
   const [gameId, setGameId] = useState(GAMES[0].id);
   const game = GAMES.find((g) => g.id === gameId) ?? GAMES[0];
 
-  // Map generic game events to portfolio achievements. Games stay unaware of achievements.
-  const handleEvent = useCallback((event: GameEvent) => {
-    if (event.type === 'result' && event.outcome !== 'loss') unlockAchievement('strategist');
-    if (event.type === 'score' && event.score >= EXTERMINATOR_SCORE) unlockAchievement('exterminator');
-  }, []);
+  const handleEvent = useCallback(
+    (event: GameEvent) => {
+      const achievement = REWARDS[game.id]?.(event);
+      if (achievement) unlockAchievement(achievement);
+    },
+    [game.id],
+  );
 
   return (
     <Section
@@ -29,7 +30,7 @@ export function Arcade({ id }: SectionProps) {
           Oh, you made it this far. <span className="gradient-text">Here’s a reward.</span>
         </>
       }
-      description="Two small games, both hand-built with no game libraries. Insert a cartridge."
+      description="Three small games, all hand-built with no game libraries. Insert a cartridge."
     >
       <Reveal className={styles.layout}>
         <div className={styles.cartridges} role="tablist" aria-label="Choose a game">

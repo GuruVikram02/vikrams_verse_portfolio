@@ -8,6 +8,7 @@ npm run dev          # local dev server
 npm run build        # sync GitHub pins → type-check → production build → dist/
 npm run sync:github  # refresh pinned repos only
 npm run lint
+npm test             # unit tests (Vitest)
 ```
 
 ## GitHub pinned projects
@@ -31,7 +32,7 @@ The Projects section shows the repos pinned on the GitHub profile. GitHub only e
 **Space is the setting, games are the interaction layer.**
 
 - **Space:** a parallax canvas starfield, an orbiting tech-stack system in the hero, and nebula gradients.
-- **Game:** a HUD with XP and levels, 10 unlockable achievements, a floating dock nav, and an arcade with two hand-built games.
+- **Game:** a HUD with XP and levels, 11 unlockable achievements, a floating dock nav, and an arcade with three hand-built games.
 
 Dark ("Deep Space") is the default theme; light ("Orbit Day") is one toggle away and is persisted.
 
@@ -56,6 +57,8 @@ src/
     registry.ts   arcade cartridges (lazy-loaded)
     bug-blaster/  framework-agnostic canvas engine + thin React shell
     tic-tac-toe/  pure logic (minimax) + reducer hook + view
+    chess/        engine/ (rules + alpha-beta AI, runs in a Web Worker) + reducer hook + view
+    shared/       controls used by more than one game
   hooks/          useActiveSection, useTilt, usePrefersReducedMotion, …
   lib/            storage (safe localStorage), format helpers
   styles/         tokens.css (design tokens/themes), base.css (globals)
@@ -65,13 +68,18 @@ src/
 
 - **Content is data.** Updating experience or projects never touches JSX: edit `src/data/*`.
 - **Single section registry.** `app/sections.ts` drives page order, anchors, the dock and the "visit every section" achievement.
-- **Games are decoupled.** Each game emits generic `GameEvent`s. The Arcade section maps those events to achievements, so games know nothing about the portfolio.
+- **Games are decoupled.** Each game emits generic `GameEvent`s. `sections/Arcade/rewards.ts` maps those events to achievements, so games know nothing about the portfolio.
 - **Bug Blaster engine:**
   - plain TypeScript classes with a fixed-timestep simulation (deterministic at 60 or 144 Hz)
   - DPR-aware canvas
   - input normalised across keyboard, mouse and touch
   - tuning isolated in `config.ts`
   - React gets HUD updates only when values change, not every frame
+- **Nebula Chess engine:**
+  - hand-written, no chess library: full rules including castling, en passant, promotion and every draw rule
+  - alpha-beta search with iterative deepening, quiescence search and move ordering
+  - runs in a Web Worker, so the page stays smooth while it thinks
+  - difficulty tuning isolated in `LEVELS` (`engine/ai/search.ts`)
 - **Achievements** use a ~60-line external store read through `useSyncExternalStore`, with no context or state library.
 - **Performance:**
   - games are code-split and only load when the Arcade is opened
@@ -83,12 +91,22 @@ src/
   - visible focus rings and live regions for game status
 - **Theming:** components reference CSS custom properties only; a theme is a block of token overrides in `tokens.css`.
 
+## Testing
+
+`npm test` covers the game logic, which is plain TypeScript with no React or DOM.
+
+- **Chess rules** are checked with [perft](https://www.chessprogramming.org/Perft_Results): count every position reachable in N moves and compare with published totals (197,281 after 4 half-moves from the start). One wrong rule changes the total.
+- **Chess AI** must find forced mates, take free pieces, decline bad trades and only play legal moves.
+- **Tic-Tac-Toe** tries every possible human reply to confirm Commander never loses.
+
+GitHub Actions runs lint, tests and the build on every push to `main` and every pull request (`.github/workflows/ci.yml`).
+
 ## Extending
 
 | To add…        | Do this                                                                              |
 | -------------- | ------------------------------------------------------------------------------------ |
 | A section      | Create `sections/Foo/Foo.tsx` taking `SectionProps`, add one entry to `app/sections.ts` |
 | A case study / role | Add an object to `data/caseStudies.ts` / `data/experience.ts`                   |
-| A game         | Default-export a component taking `GameProps`, add it to `games/registry.ts`         |
+| A game         | Default-export a component taking `GameProps`, add it to `games/registry.ts` (and `sections/Arcade/rewards.ts` if it earns an achievement) |
 | An achievement | Add it to `features/achievements/definitions.ts`, call `unlockAchievement(id)`       |
 | A theme        | Add a `:root[data-theme='x']` block of token overrides in `styles/tokens.css`         |

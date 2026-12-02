@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
+import { Segmented, type SegmentedOption } from '../shared/Segmented';
 import type { GameProps } from '../types';
 import { nextFirstMover, type Difficulty, type Starter } from './logic';
 import { useTicTacToe, type Phase } from './useTicTacToe';
 import styles from './TicTacToe.module.css';
 
-const DIFFICULTIES: { id: Difficulty; label: string; hint: string }[] = [
+const DIFFICULTIES: SegmentedOption<Difficulty>[] = [
   { id: 'cadet', label: 'Cadet', hint: 'Easy: mostly random moves' },
   { id: 'pilot', label: 'Pilot', hint: 'Medium: takes wins, usually blocks' },
   { id: 'commander', label: 'Commander', hint: 'Hard: perfect minimax play, unbeatable' },
 ];
 
-const STARTERS: { id: Starter; label: string; hint: string }[] = [
+const STARTERS: SegmentedOption<Starter>[] = [
   { id: 'player', label: 'You', hint: 'You always make the first move' },
   { id: 'cpu', label: 'CPU', hint: 'The computer always opens' },
   { id: 'alternate', label: 'Alternate', hint: 'First move swaps every match' },
@@ -25,35 +26,6 @@ const END_STATUS: Partial<Record<Phase, string>> = {
 
 /** Cell centers in a 3x3 viewBox of 300, used to draw the winning strike. */
 const center = (i: number) => ({ x: (i % 3) * 100 + 50, y: Math.floor(i / 3) * 100 + 50 });
-
-interface SegmentedProps<T extends string> {
-  label: string;
-  options: { id: T; label: string; hint: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}
-
-function Segmented<T extends string>({ label, options, value, onChange }: SegmentedProps<T>) {
-  return (
-    <div className={styles.setting}>
-      <span className={styles.settingLabel}>{label}</span>
-      <div className={styles.segmented} role="radiogroup" aria-label={label}>
-        {options.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            role="radio"
-            aria-checked={value === o.id}
-            title={o.hint}
-            onClick={() => onChange(o.id)}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function TicTacToe({ onEvent }: GameProps) {
   const game = useTicTacToe();

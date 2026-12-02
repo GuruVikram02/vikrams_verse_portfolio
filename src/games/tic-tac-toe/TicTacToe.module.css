@@ -15,43 +15,6 @@
   width: 100%;
 }
 
-.setting {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.settingLabel {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-.segmented {
-  display: inline-flex;
-  flex-wrap: wrap;
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-hover);
-  border: 1px solid var(--border);
-}
-.segmented button {
-  min-height: 32px;
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-.segmented button:hover {
-  color: var(--text);
-}
-.segmented button[aria-checked='true'] {
-  color: var(--on-accent);
-  background: var(--accent-aurora);
-}
-
 .status {
   min-height: 1.4em;
   text-align: center;

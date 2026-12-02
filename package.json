@@ -9,6 +9,8 @@
     "build": "tsc -b && vite build",
     "sync:github": "node scripts/sync-github.mjs",
     "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -31,9 +33,10 @@
     "globals": "^15.9.0",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
-    "vite": "^5.4.1"
+    "vite": "^5.4.1",
+    "vitest": "^2.1.9"
   },
   "engines": {
-    "node": ">=18.17"
+    "node": ">=18"
   }
 }

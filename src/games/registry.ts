@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Bug, Grid3x3 } from 'lucide-react';
+import { Bug, Crown, Grid3x3 } from 'lucide-react';
 import type { GameDefinition } from './types';
 
 /**
@@ -21,5 +21,12 @@ export const GAMES: GameDefinition[] = [
     tagline: 'Three in a row vs. a minimax AI',
     icon: Grid3x3,
     Component: lazy(() => import('./tic-tac-toe/TicTacToe')),
+  },
+  {
+    id: 'chess',
+    title: 'Nebula Chess',
+    tagline: 'Full rules vs. an alpha-beta engine',
+    icon: Crown,
+    Component: lazy(() => import('./chess/Chess')),
   },
 ];
